@@ -3,3 +3,21 @@ out/
 out-test/
 *.vsix
 .superintelligence/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+
+# Logs and coverage
+*.log
+coverage/
+.nyc_output/
