@@ -1,0 +1,15 @@
+src/**
+tests/**
+out-test/**
+.vscode/**
+tsconfig.json
+tsconfig.test.json
+.gitignore
+.vscodeignore
+edit-check.txt
+.superintelligence/**
+antigravity/**
+tools/**
+node_modules/**
+out/**/*.map
+package-lock.json

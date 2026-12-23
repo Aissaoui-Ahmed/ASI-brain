@@ -1,0 +1,8 @@
+{
+    "superintelligence.modelProvider": "llamaCpp",
+    "superintelligence.modelEndpoint": "http://127.0.0.1:8080/v1/chat/completions",
+    "superintelligence.chatModel": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF:Q4_K_M",
+    "superintelligence.embeddingProvider": "llamaCpp",
+    "superintelligence.embeddingModel": "ggml-org/Nomic-Embed-Text-V2-GGUF:Q8_0",
+    "superintelligence.embeddingEndpoint": "http://127.0.0.1:8010/v1"
+}

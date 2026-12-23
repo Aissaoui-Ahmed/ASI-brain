@@ -1,0 +1,280 @@
+{
+  "name": "superintelligence-coding",
+  "displayName": "Superintelligence",
+  "description": "A local-first, codebase-aware coding assistant with reviewed edits and sandboxed tests.",
+  "version": "0.1.0",
+  "publisher": "superintelligence",
+  "author": "Aissaoui Ahmed",
+  "license": "MIT",
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#0B1F3A",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "coding assistant",
+    "local llm",
+    "ollama",
+    "llama.cpp",
+    "agent",
+    "sandbox"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:superintelligence.panel"
+  ],
+  "main": "./out/extension.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aissaoui-Ahmed/ASI-brain.git"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "superintelligence.open",
+        "title": "Superintelligence: Open Coding Panel",
+        "category": "Superintelligence"
+      },
+      {
+        "command": "superintelligence.ask",
+        "title": "Superintelligence: Start Coding Task"
+      },
+      {
+        "command": "superintelligence.index",
+        "title": "Superintelligence: Index Workspace"
+      },
+      {
+        "command": "superintelligence.profile",
+        "title": "Superintelligence: Show Workspace Profile"
+      },
+      {
+        "command": "superintelligence.memory",
+        "title": "Superintelligence: Manage Project Memory"
+      },
+      {
+        "command": "superintelligence.learning",
+        "title": "Superintelligence: Manage Learned Feedback"
+      },
+      {
+        "command": "superintelligence.addMemory",
+        "title": "Superintelligence: Add Project Memory"
+      },
+      {
+        "command": "superintelligence.runCommand",
+        "title": "Superintelligence: Run Project Command in Sandbox"
+      },
+      {
+        "command": "superintelligence.testChatConnection",
+        "title": "Superintelligence: Test Chat Connection"
+      },
+      {
+        "command": "superintelligence.testChatProvider",
+        "title": "Superintelligence: Test Chat Provider and Select Model"
+      },
+      {
+        "command": "superintelligence.fetchModels",
+        "title": "Superintelligence: Fetch Chat Models and Choose"
+      },
+      {
+        "command": "superintelligence.testEmbeddingProvider",
+        "title": "Superintelligence: Test Embedding Provider"
+      },
+      {
+        "command": "superintelligence.fetchEmbeddingModels",
+        "title": "Superintelligence: Fetch Embedding Models and Choose"
+      },
+      {
+        "command": "superintelligence.setChatApiKey",
+        "title": "Superintelligence: Set Chat Provider API Key"
+      },
+      {
+        "command": "superintelligence.setEmbeddingApiKey",
+        "title": "Superintelligence: Set Embedding Provider API Key"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "superintelligence",
+          "title": "Superintelligence",
+          "icon": "./resources/superintelligence.svg"
+        }
+      ]
+    },
+    "views": {
+      "superintelligence": [
+        {
+          "id": "superintelligence.panel",
+          "name": "Coding Assistant",
+          "type": "webview",
+          "visibility": "visible"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Superintelligence",
+      "properties": {
+        "superintelligence.modelProvider": {
+          "type": "string",
+          "default": "",
+          "enum": [
+            "",
+            "ollama",
+            "lmStudio",
+            "jan",
+            "llamaCpp",
+            "vllm",
+            "sglang",
+            "mlxLm",
+            "dockerModelRunner",
+            "lemonade",
+            "unslothDesktop",
+            "atomicChat",
+            "llamaServer",
+            "customOpenAI"
+          ],
+          "enumDescriptions": [
+            "Not configured",
+            "Native Ollama API",
+            "LM Studio OpenAI-compatible server",
+            "Jan local API",
+            "llama.cpp server",
+            "vLLM server",
+            "SGLang server",
+            "MLX LM server",
+            "Docker Model Runner",
+            "Lemonade Server",
+            "Unsloth Desktop API",
+            "Atomic Chat API",
+            "An OpenAI-compatible server running a Llama model",
+            "Any custom OpenAI-compatible local endpoint"
+          ],
+          "description": "Local model server used for coding responses."
+        },
+        "superintelligence.modelEndpoint": {
+          "type": "string",
+          "default": "",
+          "description": "Optional chat API base URL override. Leave empty to use the selected provider's preset. The correct API prefix is added automatically; enter the server root or its documented base URL."
+        },
+        "superintelligence.ollamaEndpoint": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434",
+          "description": "Legacy Ollama endpoint setting, used when modelProvider is Ollama and modelEndpoint is empty."
+        },
+        "superintelligence.chatModel": {
+          "type": "string",
+          "default": "",
+          "description": "Chat/code model name or ID exposed by the selected provider."
+        },
+        "superintelligence.embeddingProvider": {
+          "type": "string",
+          "default": "same",
+          "enum": [
+            "same",
+            "ollama",
+            "lmStudio",
+            "jan",
+            "llamaCpp",
+            "vllm",
+            "sglang",
+            "mlxLm",
+            "dockerModelRunner",
+            "lemonade",
+            "unslothDesktop",
+            "atomicChat",
+            "llamaServer",
+            "customOpenAI"
+          ],
+          "enumDescriptions": [
+            "Use the chat provider",
+            "Ollama",
+            "LM Studio",
+            "Jan",
+            "llama.cpp server",
+            "vLLM",
+            "SGLang",
+            "MLX LM",
+            "Docker Model Runner",
+            "Lemonade",
+            "Unsloth Desktop",
+            "Atomic Chat",
+            "Llama model server",
+            "Custom OpenAI-compatible server"
+          ],
+          "description": "Provider used for RAG embeddings. Choose a separate provider if the chat server has no embedding model/API."
+        },
+        "superintelligence.embeddingEndpoint": {
+          "type": "string",
+          "default": "",
+          "description": "Optional embedding API base URL override. If embeddingProvider is same and this is empty, the chat endpoint is reused."
+        },
+        "superintelligence.embeddingModel": {
+          "type": "string",
+          "default": "nomic-embed-text",
+          "description": "Embedding model name or ID exposed by the selected embedding provider."
+        },
+        "superintelligence.selfLearningEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask for optional per-task ratings and use saved local feedback as retrieval context on similar tasks. Does not fine-tune model weights."
+        },
+        "superintelligence.sandboxRuntime": {
+          "type": "string",
+          "enum": [
+            "docker",
+            "podman"
+          ],
+          "default": "docker",
+          "description": "Container runtime used for project commands and tests."
+        },
+        "superintelligence.sandboxImage": {
+          "type": "string",
+          "default": "",
+          "description": "User-configured Linux container image with project tools and dependencies."
+        },
+        "superintelligence.sandboxNetwork": {
+          "type": "string",
+          "enum": [
+            "bridge",
+            "none"
+          ],
+          "default": "none",
+          "description": "Network access for sandboxed commands. Offline (none) is the default; choose bridge only when a command needs network access."
+        },
+        "superintelligence.maxIndexedFileBytes": {
+          "type": "number",
+          "default": 300000,
+          "minimum": 1000,
+          "maximum": 2000000,
+          "description": "Maximum file size included in the local retrieval index."
+        },
+        "superintelligence.maxAgentSteps": {
+          "type": "number",
+          "default": 12,
+          "minimum": 1,
+          "maximum": 30,
+          "description": "Maximum multi-step tool iterations per coding agent task."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "compile:test": "tsc -p tsconfig.test.json",
+    "test": "npm run compile && npm run compile:test && node --require ./tests/register-vscode.cjs --test out-test/tests",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "1.85.0",
+    "typescript": "^5.7.2"
+  }
+}
