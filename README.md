@@ -4,10 +4,36 @@ A local-first VS Code coding assistant. It profiles the workspace, retrieves rel
 
 ## Install
 
-Install Superintelligence from the Extensions view in VS Code, or from a packaged VSIX:
+Install Superintelligence from the Visual Studio Marketplace in VS Code.
+
+### Marketplace
+
+1. Open VS Code.
+2. Open the Extensions view (`Ctrl+Shift+X`, or `Cmd+Shift+X` on macOS).
+3. Search for **Superintelligence**.
+4. Select the extension published by **Aissaoui Ahmed** (`superintelligence.superintelligence-coding`) and click **Install**.
+5. Reload VS Code if prompted, then open **Superintelligence** from the Activity Bar.
+
+You can also install it from Quick Open (`Ctrl+P`, or `Cmd+P` on macOS):
+
+```
+ext install superintelligence.superintelligence-coding
+```
+
+Or from a terminal:
+
+```
+code --install-extension superintelligence.superintelligence-coding
+```
+
+Marketplace page: [https://marketplace.visualstudio.com/items?itemName=superintelligence.superintelligence-coding](https://marketplace.visualstudio.com/items?itemName=superintelligence.superintelligence-coding)
+
+### VSIX
+
+To install a packaged VSIX instead:
 
 1. Open the Command Palette and run **Extensions: Install from VSIX...**.
-2. Choose `superintelligence-coding-0.1.0.vsix`.
+2. Choose `superintelligence-coding-0.1.1.vsix`.
 3. Reload VS Code if prompted, then open **Superintelligence** from the Activity Bar.
 
 You still need a local model server such as Ollama or llama.cpp. Project commands and tests also need Docker or Podman plus a trusted sandbox image. See Setup below.

@@ -2,7 +2,7 @@
   "name": "superintelligence-coding",
   "displayName": "Superintelligence",
   "description": "A local-first, codebase-aware coding assistant with reviewed edits and sandboxed tests.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "superintelligence",
   "author": "Aissaoui Ahmed",
   "license": "MIT",
